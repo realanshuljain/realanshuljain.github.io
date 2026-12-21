@@ -1,28 +1,183 @@
-/* Classic 2000s Web Style - Clean Academic Theme */
+/* Warm Minimalist Portfolio Theme: Brown, Beige, Cream & White */
 
+:root {
+    --bg-cream: #FAF6F0;
+    --bg-card: #FFFFFF;
+    --bg-beige: #EFE6D8;
+    --border-beige: #E2D5C3;
+    --text-dark: #2C2119;
+    --text-muted: #6C5B4D;
+    --accent-brown: #7B563A;
+    --accent-brown-hover: #523723;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
 body {
     margin: 0;
     padding: 0;
-    background-color: #FFFFFF;
-    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100%;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
 }
 
-a:link {
-    color: #0000FF;
-    text-decoration: underline;
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem;
 }
 
-a:visited {
-    color: #800080;
-    text-decoration: underline;
+.card {
+    width: 100%;
+    max-width: 860px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-beige);
+    border-radius: 16px;
+    padding: 2.75rem;
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 2.75rem;
+    align-items: center;
+    box-shadow: 0 18px 40px rgba(44, 33, 25, 0.06);
 }
 
-a:hover {
-    color: #FF0000;
-    text-decoration: underline;
+.photo-column {
+    display: flex;
+    justify-content: center;
 }
 
-hr {
+.portrait {
+    width: 220px;
+    height: 270px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 12px;
+    background-color: var(--bg-beige);
+    border: 1px solid var(--border-beige);
+    display: block;
+}
+
+.eyebrow {
+    margin: 0 0 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-brown);
+}
+
+.name {
+    margin: 0 0 1rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text-dark);
+}
+
+.bio {
+    margin: 0 0 1.35rem;
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    max-width: 54ch;
+}
+
+.highlights {
+    margin: 0;
+    display: grid;
+    gap: 0.85rem;
+}
+
+.highlights dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-brown);
+    margin-bottom: 0.15rem;
+}
+
+.highlights dd {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.divider {
     border: none;
-    border-top: 1px solid #000000;
+    border-top: 1px solid var(--border-beige);
+    margin: 1.5rem 0 1.15rem;
+}
+
+.contact {
+    font-style: normal;
+}
+
+.location {
+    margin: 0 0 0.5rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
+.contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.25rem;
+}
+
+.contact-list a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--accent-brown);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.contact-list a:hover,
+.contact-list a:focus-visible {
+    color: var(--accent-brown-hover);
+    border-bottom-color: var(--accent-brown-hover);
+    outline: none;
+}
+
+/* Responsive layout for tablets and phones */
+@media (max-width: 720px) {
+    .page {
+        padding: 1.25rem 1rem;
+    }
+
+    .card {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem;
+        gap: 1.75rem;
+        text-align: center;
+    }
+
+    .portrait {
+        width: 170px;
+        height: 205px;
+    }
+
+    .bio {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .contact-list {
+        justify-content: center;
+    }
 }
